@@ -1,0 +1,23 @@
+name: CI-CD Exercise
+
+on:
+  push:
+
+jobs:
+  info:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Print OS version
+        run: |
+          echo "OS Information:"
+          uname -a
+          cat /etc/os-release
+
+      - name: Print Docker version
+        run: |
+          echo "Docker Version:"
+          docker --version
